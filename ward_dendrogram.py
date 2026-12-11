@@ -405,4 +405,13 @@ PG         7
 MO         7
 WMT        7
 WM         7
+
+Seven-cluster composition:
+Cluster 1: GLD, TLT
+Cluster 2: ^VIX
+Cluster 3: AAPL, IWM, MSFT, NFLX, QQQ, SPY
+Cluster 4: BTC-USD
+Cluster 5: GE, GS, JPM
+Cluster 6: CVX, XOM
+Cluster 7: JNJ, MO, PG, WM, WMT
 Name: Cluster, dtype: int32
