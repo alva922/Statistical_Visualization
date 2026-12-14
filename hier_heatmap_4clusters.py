@@ -1,6 +1,7 @@
 # ============================================================
 # HIERARCHICAL HEATMAP OF FINANCIAL ASSETS
-# Pearson correlation + Ward hierarchical clustering
+# Pearson Correlation + Ward Hierarchical Clustering
+# Four Cluster Rectangles + External Cluster Annotations
 # ============================================================
 
 import warnings
@@ -14,8 +15,7 @@ import matplotlib.pyplot as plt
 
 from scipy.cluster.hierarchy import linkage, fcluster
 from scipy.spatial.distance import squareform
-from matplotlib.patches import Rectangle
-from matplotlib.colors import TwoSlopeNorm
+from matplotlib.patches import Rectangle, Patch
 
 # ------------------------------------------------------------
 # 1. CONFIGURATION
@@ -31,6 +31,13 @@ TICKERS = [
 
 PERIOD = "5y"
 N_CLUSTERS = 4
+
+CLUSTER_COLORS = {
+    1: "#4477AA",
+    2: "#EE7733",
+    3: "#228833",
+    4: "#CC6677"
+}
 
 # ------------------------------------------------------------
 # 2. DOWNLOAD PRICE DATA
@@ -51,7 +58,6 @@ data = yf.download(
 if data.empty:
     raise ValueError("Yahoo Finance returned no price data.")
 
-# Robustly extract Close prices
 if isinstance(data.columns, pd.MultiIndex):
 
     if "Close" in data.columns.get_level_values(0):
@@ -61,7 +67,7 @@ if isinstance(data.columns, pd.MultiIndex):
         prices = data.xs("Close", axis=1, level=1)
 
     else:
-        raise ValueError("Could not find Close prices in downloaded data.")
+        raise ValueError("Could not find Close prices.")
 
 else:
     if "Close" not in data.columns:
@@ -72,20 +78,17 @@ else:
     if len(TICKERS) == 1:
         prices.columns = TICKERS
 
-# Ensure unique ticker columns
 prices = prices.loc[:, ~prices.columns.duplicated()]
 
-# Remove assets with insufficient data
-prices = prices.dropna(axis=1, thresh=int(len(prices) * 0.90))
+prices = prices.dropna(
+    axis=1,
+    thresh=int(len(prices) * 0.90)
+)
 
-# Remove entirely missing rows
 prices = prices.dropna(how="all")
 
 if prices.shape[1] < 3:
-    raise ValueError(
-        f"Only {prices.shape[1]} assets have sufficient data. "
-        "At least three are required."
-    )
+    raise ValueError("Insufficient valid assets.")
 
 print(f"Downloaded {prices.shape[1]} assets.")
 
@@ -100,32 +103,24 @@ returns = returns.replace(
     np.nan
 )
 
-# Use common observations for all assets
 returns = returns.dropna(how="any")
 
-# Remove assets with zero variance
 returns = returns.loc[:, returns.std() > 0]
 
 if returns.shape[1] < 3:
-    raise ValueError("Not enough valid return series for clustering.")
+    raise ValueError("Not enough valid return series.")
 
 print("Return matrix:", returns.shape)
 
 # ------------------------------------------------------------
-# 4. PEARSON CORRELATION MATRIX
+# 4. PEARSON CORRELATION
 # ------------------------------------------------------------
 
 corr = returns.corr(method="pearson")
 
 # ------------------------------------------------------------
-# 5. CONVERT CORRELATIONS TO EUCLIDEAN DISTANCES
+# 5. EUCLIDEAN CHORD DISTANCE
 # ------------------------------------------------------------
-# Chord distance:
-#
-# d(i,j) = sqrt(2 * (1 - correlation(i,j)))
-#
-# For standardized return vectors, this is a Euclidean distance.
-# Ward linkage can therefore be applied to this distance matrix.
 
 distance_matrix = np.sqrt(
     np.maximum(0, 2 * (1 - corr.values))
@@ -139,7 +134,7 @@ condensed_distance = squareform(
 )
 
 # ------------------------------------------------------------
-# 6. HIERARCHICAL CLUSTERING
+# 6. WARD HIERARCHICAL CLUSTERING
 # ------------------------------------------------------------
 
 Z = linkage(
@@ -148,7 +143,6 @@ Z = linkage(
     optimal_ordering=True
 )
 
-# Assign cluster membership
 cluster_labels = fcluster(
     Z,
     t=N_CLUSTERS,
@@ -161,102 +155,98 @@ cluster_df = pd.DataFrame({
 })
 
 print("\nCluster membership:")
+
 print(
     cluster_df.sort_values(
         ["Cluster", "Ticker"]
     ).to_string(index=False)
 )
 
+cluster_lookup = cluster_df.set_index("Ticker")["Cluster"]
+
 # ------------------------------------------------------------
-# 7. CREATE THE HIERARCHICAL HEATMAP
+# 7. CLUSTER COLOR ANNOTATIONS
+# ------------------------------------------------------------
+
+row_colors = pd.Series(
+    cluster_lookup.loc[corr.index].map(CLUSTER_COLORS),
+    index=corr.index
+)
+
+# ------------------------------------------------------------
+# 8. CREATE HIERARCHICAL HEATMAP
 # ------------------------------------------------------------
 
 sns.set_theme(style="white", font_scale=1.0)
 
-fig = plt.figure(figsize=(16, 13))
-
 g = sns.clustermap(
     corr,
 
-    # Precomputed linkage for both dimensions
     row_linkage=Z,
     col_linkage=Z,
 
-    # Correlation heatmap
     cmap="RdYlBu",
     center=0,
     vmin=-1,
     vmax=1,
 
-    # Dendrogram layout
-    dendrogram_ratio=(0.19, 0.19),
-    colors_ratio=0.02,
+    row_colors=row_colors,
+    col_colors=row_colors,
 
-    # Heatmap cell borders
+    dendrogram_ratio=(0.19, 0.19),
+    colors_ratio=0.035,
+
     linewidths=0.25,
     linecolor="white",
 
-    # Figure dimensions
-    figsize=(16, 13),
+    figsize=(17, 14),
 
-    # Colorbar
     cbar_kws={
         "label": "Pearson Correlation",
         "ticks": np.linspace(-1, 1, 9)
     },
 
-    cbar_pos=(0.94, 0.25, 0.025, 0.45),
+    cbar_pos=(0.965, 0.27, 0.018, 0.45),
 
     xticklabels=True,
     yticklabels=True
 )
 
 # ------------------------------------------------------------
-# 8. FORMAT TICKER LABELS
+# 9. FORMAT HEATMAP LABELS
 # ------------------------------------------------------------
 
 g.ax_heatmap.set_xticklabels(
     g.ax_heatmap.get_xticklabels(),
     rotation=90,
-    fontsize=11,
+    fontsize=10,
     fontweight="bold"
 )
 
 g.ax_heatmap.set_yticklabels(
     g.ax_heatmap.get_yticklabels(),
     rotation=0,
-    fontsize=11,
+    fontsize=10,
     fontweight="bold"
 )
 
 g.ax_heatmap.set_xlabel("")
 g.ax_heatmap.set_ylabel("")
 
-g.ax_heatmap.set_title(
-    "Hierarchical Heatmap of Financial Assets",
-    fontsize=17,
-    fontweight="bold",
-    pad=20
-)
-
 # ------------------------------------------------------------
-# 9. IDENTIFY CLUSTER BLOCKS IN HEATMAP ORDER
+# 10. IDENTIFY CLUSTERS IN REORDERED HEATMAP
 # ------------------------------------------------------------
 
-# The heatmap uses the reordered row dendrogram indices
 ordered_indices = g.dendrogram_row.reordered_ind
 
 ordered_tickers = corr.index[ordered_indices]
-
-# Reorder cluster labels to match the heatmap
-cluster_lookup = cluster_df.set_index("Ticker")["Cluster"]
 
 ordered_clusters = cluster_lookup.loc[
     ordered_tickers
 ].values
 
-# Find contiguous blocks
 blocks = []
+
 start = 0
 
 for i in range(1, len(ordered_clusters) + 1):
@@ -266,25 +256,33 @@ for i in range(1, len(ordered_clusters) + 1):
         or ordered_clusters[i] != ordered_clusters[start]
     ):
 
-        blocks.append(
-            (start, i - start, ordered_clusters[start])
-        )
+        blocks.append({
+            "start": start,
+            "size": i - start,
+            "cluster": ordered_clusters[start]
+        })
 
         start = i
 
 # ------------------------------------------------------------
-# 10. DRAW MAGENTA CLUSTER BOUNDARIES
+# 11. FOUR COLORED RECTANGLES INSIDE HEATMAP
 # ------------------------------------------------------------
 
-for start, size, cluster_id in blocks:
+for block in blocks:
+
+    start = block["start"]
+    size = block["size"]
+    cluster_id = block["cluster"]
+
+    color = CLUSTER_COLORS[cluster_id]
 
     rectangle = Rectangle(
         (start - 0.5, start - 0.5),
         size,
         size,
-        fill=False,
-        edgecolor="#E000D8",
-        linewidth=3.5,
+        facecolor="none",
+        edgecolor=color,
+        linewidth=3.0,
         zorder=20,
         clip_on=False
     )
@@ -292,39 +290,220 @@ for start, size, cluster_id in blocks:
     g.ax_heatmap.add_patch(rectangle)
 
 # ------------------------------------------------------------
-# 11. STYLE DENDROGRAMS
+# 12. EXTERNAL CLUSTER ANNOTATION STRIPS
 # ------------------------------------------------------------
 
-for ax in [g.ax_row_dendrogram, g.ax_col_dendrogram]:
+row_strip = g.ax_row_colors
+col_strip = g.ax_col_colors
+
+for ax in [row_strip, col_strip]:
+
+    ax.set_xticks([])
+    ax.set_yticks([])
+
+    for spine in ax.spines.values():
+        spine.set_visible(False)
+
+# Row strip
+for block in blocks:
+
+    start = block["start"]
+    size = block["size"]
+    cluster_id = block["cluster"]
+
+    color = CLUSTER_COLORS[cluster_id]
+
+    row_strip.add_patch(
+        Rectangle(
+            (0, start),
+            1,
+            size,
+            transform=row_strip.transData,
+            facecolor=color,
+            alpha=0.40,
+            edgecolor=color,
+            linewidth=1.5,
+            clip_on=False
+        )
+    )
+
+    row_strip.text(
+        0.5,
+        start + size / 2,
+        f"C{cluster_id}",
+        transform=row_strip.transData,
+        ha="center",
+        va="center",
+        fontsize=14,
+        fontweight="bold",
+        color="black"
+    )
+
+# Column strip
+for block in blocks:
+
+    start = block["start"]
+    size = block["size"]
+    cluster_id = block["cluster"]
+
+    color = CLUSTER_COLORS[cluster_id]
+
+    col_strip.add_patch(
+        Rectangle(
+            (start, 0),
+            size,
+            1,
+            transform=col_strip.transData,
+            facecolor=color,
+            alpha=0.40,
+            edgecolor=color,
+            linewidth=1.5,
+            clip_on=False
+        )
+    )
+
+    col_strip.text(
+        start + size / 2,
+        0.5,
+        f"C{cluster_id}",
+        transform=col_strip.transData,
+        ha="center",
+        va="center",
+        fontsize=14,
+        fontweight="bold",
+        color="black"
+    )
+
+# ------------------------------------------------------------
+# 13. SHADED DENDROGRAM CLUSTER REGIONS
+# ------------------------------------------------------------
+
+leaf_positions = np.arange(len(ordered_tickers)) * 10 + 5
+
+for block in blocks:
+
+    start = block["start"]
+    size = block["size"]
+    cluster_id = block["cluster"]
+
+    color = CLUSTER_COLORS[cluster_id]
+
+    left = leaf_positions[start] - 5
+    right = leaf_positions[start + size - 1] + 5
+
+    g.ax_col_dendrogram.axvspan(
+        left,
+        right,
+        color=color,
+        alpha=0.13,
+        zorder=0
+    )
+
+    g.ax_row_dendrogram.axhspan(
+        left,
+        right,
+        color=color,
+        alpha=0.13,
+        zorder=0
+    )
+
+for ax in [
+    g.ax_row_dendrogram,
+    g.ax_col_dendrogram
+]:
 
     for collection in ax.collections:
-        collection.set_linewidth(1.8)
+        collection.set_linewidth(1.7)
+        collection.set_zorder(2)
 
 # ------------------------------------------------------------
-# 12. FINAL LAYOUT
+# 14. COLORBAR FORMATTING
 # ------------------------------------------------------------
 
-g.fig.suptitle(
-    "ASSET CORRELATION CLUSTERS",
-    fontsize=20,
+g.cax.set_ylabel(
+    "Pearson Correlation",
+    fontsize=11,
     fontweight="bold",
-    y=1.02
+    labelpad=12
 )
 
+g.cax.tick_params(labelsize=9)
+
+# ------------------------------------------------------------
+# 15. MAIN TITLE AND SUBTITLE
+# ------------------------------------------------------------
+
+# Main title
+g.fig.suptitle(
+    "ASSET CORRELATION CLUSTERS",
+    fontsize=21,
+    fontweight="bold",
+    y=1.045
+)
+
+# Subtitle directly underneath main title
 g.fig.text(
     0.5,
-    0.985,
+    1.005,
+    "Hierarchical Heatmap of Financial Assets",
+    ha="center",
+    va="center",
+    fontsize=14,
+    fontweight="semibold",
+    color="dimgray"
+)
+
+# Methodology and dataset information
+g.fig.text(
+    0.5,
+    0.978,
     f"Pearson Correlation | Ward Linkage | "
     f"{len(ordered_tickers)} Assets | {PERIOD} History",
     ha="center",
-    fontsize=11,
+    va="center",
+    fontsize=12,
     color="dimgray"
+)
+
+# ------------------------------------------------------------
+# 16. CLUSTER LEGEND
+# ------------------------------------------------------------
+
+legend_handles = [
+    Patch(
+        facecolor=CLUSTER_COLORS[i],
+        edgecolor=CLUSTER_COLORS[i],
+        alpha=0.65,
+        label=f"Cluster {i}"
+    )
+    for i in sorted(CLUSTER_COLORS)
+]
+
+g.fig.legend(
+    handles=legend_handles,
+    loc="lower center",
+    bbox_to_anchor=(0.52, -0.015),
+    ncol=4,
+    frameon=False,
+    fontsize=10,
+    title="Hierarchical Clusters",
+    title_fontsize=10
+)
+
+# ------------------------------------------------------------
+# 17. FINAL LAYOUT
+# ------------------------------------------------------------
+
+g.fig.subplots_adjust(
+    right=0.93,
+    top=0.91,
+    bottom=0.08
 )
 
 plt.show()
 
 # ------------------------------------------------------------
-# 13. EXPORT DATA
+# 18. EXPORT DATA
 # ------------------------------------------------------------
 
 corr.to_csv("financial_asset_correlation.csv")
@@ -335,7 +514,9 @@ cluster_df.to_csv(
 )
 
 print("\nHeatmap successfully generated.")
-print("Correlation matrix and cluster assignments exported.")
+print("Correlation matrix exported.")
+print("Cluster assignments exported.")
+
 
 Downloading financial data...
 
