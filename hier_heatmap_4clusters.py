@@ -339,6 +339,10 @@ print("Correlation matrix and cluster assignments exported.")
 
 Downloading financial data...
 
+$SEE: possibly delisted; no price data found  (period=5y)
+
+$MMC: No data found, symbol may be delisted
+
 Downloaded 23 assets.
 Return matrix: (1254, 23)
 
