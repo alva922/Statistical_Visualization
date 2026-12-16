@@ -1,0 +1,89 @@
+THREE NEAREST NEIGHBOURS IN MDS SPACE
+====================================================================================================
+   Asset          Asset Class Nearest 1 Nearest 2 Nearest 3
+    AAPL    US Mega/Large Cap      CPER       SLV       EWZ
+     AGG         Fixed Income       BND       TLT       IEF
+    AMZN    US Mega/Large Cap       CAT      TSLA      NVDA
+      BA    US Mega/Large Cap      CPER      AAPL       SLV
+     BAC    US Mega/Large Cap   ETH-USD      MSFT       JPM
+     BND         Fixed Income       AGG       TLT       IEF
+ BTC-USD               Crypto   SOL-USD   ETH-USD       JPM
+     CAT    US Mega/Large Cap      AMZN      TSLA     GOOGL
+    CPER          Commodities        BA      AAPL       SLV
+     CVX    US Mega/Large Cap       XOM       XLE  DX-Y.NYB
+     DBA          Commodities     JPY=X      NFLX       UNH
+     DIA  US Index/Sector ETF       EWJ       XLY       IWM
+     DIS    US Mega/Large Cap       FXI         V        MA
+DX-Y.NYB                   FX      PDBC       USO       XOM
+     EEM International Equity       IWM       XLY       EWJ
+     EFA International Equity       EWG       VGK       EWA
+     EMB         Fixed Income       REM       HYG       VNQ
+ ETH-USD               Crypto       JPM       BAC      MSFT
+EURUSD=X                   FX  GBPUSD=X       LMT       UNH
+     EWA International Equity       EWG       VGK       EFA
+     EWG International Equity       VGK       EWA       EFA
+     EWJ International Equity       IWM       XLY       DIA
+     EWT International Equity       SPY       EEM       XLI
+     EWU International Equity       XLB      INDA       HYG
+     EWY International Equity       XLI       XLY       DIA
+     EWZ International Equity      AAPL       FXI       SLV
+     FXI International Equity       EWZ       SLV      AAPL
+GBPUSD=X                   FX       LMT  EURUSD=X       UNH
+      GE    US Mega/Large Cap       XLF       XLC        BA
+     GLD          Commodities       NKE        MA         V
+   GOOGL    US Mega/Large Cap      TSLA      META      MSFT
+      HD    US Mega/Large Cap       VNQ       IYR      XLRE
+     HYG         Fixed Income       VGK       EWG       EWU
+     IEF         Fixed Income       TLT       BND       SHY
+    INDA International Equity       XLB       EWU       EWZ
+     IWM  US Index/Sector ETF       EWJ       XLY       DIA
+     IYR          Real Assets      XLRE       VNQ        HD
+     JNJ    US Mega/Large Cap       PEP        PG        KO
+     JPM    US Mega/Large Cap      MSFT   ETH-USD      META
+   JPY=X                   FX       UNH  EURUSD=X       DBA
+      KO    US Mega/Large Cap       PEP       JNJ        PG
+     LMT    US Mega/Large Cap  GBPUSD=X  EURUSD=X       UNH
+     LQD         Fixed Income       MUB       AGG       BND
+      MA    US Mega/Large Cap         V       NKE       GLD
+     MCD    US Mega/Large Cap       XLP        PG       PFE
+    META    US Mega/Large Cap     GOOGL      MSFT      TSLA
+    MSFT    US Mega/Large Cap       JPM      META   ETH-USD
+     MUB         Fixed Income       TIP       LQD       TLT
+    NFLX    US Mega/Large Cap       DIS         V       FXI
+     NKE    US Mega/Large Cap        MA         V       GLD
+    NVDA    US Mega/Large Cap      AMZN       CAT      TSLA
+    PDBC          Commodities  DX-Y.NYB       XLE       CVX
+     PEP    US Mega/Large Cap       JNJ        KO        PG
+     PFE    US Mega/Large Cap       XLU       MCD       XLV
+      PG    US Mega/Large Cap       XLP       JNJ       PEP
+     QQQ  US Index/Sector ETF       XLK       SPY       EWT
+     REM          Real Assets        HD       EWU       VNQ
+     SHY         Fixed Income       TLT       TIP       IEF
+     SLV          Commodities      CPER      AAPL       FXI
+ SOL-USD               Crypto   BTC-USD   ETH-USD       JPM
+     SPY  US Index/Sector ETF       EWT       QQQ       EEM
+       T    US Mega/Large Cap        VZ       PEP        KO
+     TIP         Fixed Income       SHY       TLT       MUB
+     TLT         Fixed Income       SHY       IEF       TIP
+    TSLA    US Mega/Large Cap     GOOGL      META       CAT
+     UNG          Commodities  EURUSD=X  GBPUSD=X       LMT
+     UNH    US Mega/Large Cap     JPY=X  EURUSD=X       LMT
+     USO          Commodities  DX-Y.NYB      PDBC       XOM
+       V    US Mega/Large Cap        MA       NKE       GLD
+     VGK International Equity       EWG       EWA       EFA
+     VNQ          Real Assets       IYR        HD      XLRE
+      VZ    US Mega/Large Cap         T       PEP       JNJ
+     WMT    US Mega/Large Cap       UNH       PFE       LMT
+     XLB  US Index/Sector ETF      INDA       EWU       EWA
+     XLC  US Index/Sector ETF        GE       XLF      TSLA
+     XLE  US Index/Sector ETF       CVX      PDBC       XOM
+     XLF  US Index/Sector ETF        GE        BA       XLC
+     XLI  US Index/Sector ETF       EWY       XLY       EWJ
+     XLK  US Index/Sector ETF       QQQ       SPY       EWT
+     XLP  US Index/Sector ETF        PG       MCD       JNJ
+    XLRE  US Index/Sector ETF       IYR       VNQ        HD
+     XLU  US Index/Sector ETF       PFE       XLV       MCD
+     XLV  US Index/Sector ETF       XLU       PFE      XLRE
+     XLY  US Index/Sector ETF       EWJ       IWM       XLI
+     XOM    US Mega/Large Cap       CVX  DX-Y.NYB      PDBC
+    ^VIX           Volatility         T        VZ        KO
