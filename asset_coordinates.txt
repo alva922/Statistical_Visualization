@@ -1,0 +1,89 @@
+Asset coordinates:
+               x       y                   cls
+Ticker                                        
+AAPL     -0.0735  0.0190     US Mega/Large Cap
+AGG       0.2238 -0.3070          Fixed Income
+AMZN     -0.2016  0.0758     US Mega/Large Cap
+BA       -0.0957  0.0266     US Mega/Large Cap
+BAC      -0.1180  0.0607     US Mega/Large Cap
+BND       0.2308 -0.3050          Fixed Income
+BTC-USD  -0.1085  0.1025                Crypto
+CAT      -0.2051  0.0489     US Mega/Large Cap
+CPER     -0.0840  0.0260           Commodities
+CVX       0.1005  0.2973     US Mega/Large Cap
+DBA       0.0319  0.1631           Commodities
+DIA      -0.1937 -0.0613   US Index/Sector ETF
+DIS      -0.0249  0.0464     US Mega/Large Cap
+DX-Y.NYB  0.0990  0.3737                    FX
+EEM      -0.2499 -0.0573  International Equity
+EFA      -0.1971 -0.1398  International Equity
+EMB      -0.0185 -0.2614          Fixed Income
+ETH-USD  -0.1165  0.0809                Crypto
+EURUSD=X  0.1417  0.1264                    FX
+EWA      -0.1570 -0.1182  International Equity
+EWG      -0.1576 -0.1385  International Equity
+EWJ      -0.2149 -0.0672  International Equity
+EWT      -0.2591 -0.0087  International Equity
+EWU      -0.0811 -0.1285  International Equity
+EWY      -0.2085 -0.0335  International Equity
+EWZ      -0.0565  0.0107  International Equity
+FXI      -0.0465  0.0276  International Equity
+GBPUSD=X  0.1588  0.1271                    FX
+GE       -0.1399  0.0077     US Mega/Large Cap
+GLD      -0.0030 -0.0021           Commodities
+GOOGL    -0.1582  0.0549     US Mega/Large Cap
+HD        0.0458 -0.1470     US Mega/Large Cap
+HYG      -0.1173 -0.1810          Fixed Income
+IEF       0.2777 -0.2903          Fixed Income
+INDA     -0.0595 -0.0723  International Equity
+IWM      -0.2207 -0.0673   US Index/Sector ETF
+IYR       0.0711 -0.1597           Real Assets
+JNJ       0.2532  0.0071     US Mega/Large Cap
+JPM      -0.1349  0.0875     US Mega/Large Cap
+JPY=X     0.0793  0.1199                    FX
+KO        0.3024  0.0103     US Mega/Large Cap
+LMT       0.1575  0.1191     US Mega/Large Cap
+LQD       0.1445 -0.2958          Fixed Income
+MA        0.0139  0.0273     US Mega/Large Cap
+MCD       0.1973 -0.0461     US Mega/Large Cap
+META     -0.1538  0.0708     US Mega/Large Cap
+MSFT     -0.1377  0.0778     US Mega/Large Cap
+MUB       0.1779 -0.2283          Fixed Income
+NFLX     -0.0168  0.0935     US Mega/Large Cap
+NKE       0.0247  0.0166     US Mega/Large Cap
+NVDA     -0.2382  0.0998     US Mega/Large Cap
+PDBC      0.0612  0.3711           Commodities
+PEP       0.2755  0.0106     US Mega/Large Cap
+PFE       0.1346 -0.0200     US Mega/Large Cap
+PG        0.2583 -0.0406     US Mega/Large Cap
+QQQ      -0.3256  0.0077   US Index/Sector ETF
+REM      -0.0132 -0.1506           Real Assets
+SHY       0.2598 -0.2436          Fixed Income
+SLV      -0.0701  0.0363           Commodities
+SOL-USD  -0.0989  0.1043                Crypto
+SPY      -0.2917 -0.0222   US Index/Sector ETF
+T         0.2739  0.0837     US Mega/Large Cap
+TIP       0.2407 -0.2245          Fixed Income
+TLT       0.2498 -0.2660          Fixed Income
+TSLA     -0.1662  0.0499     US Mega/Large Cap
+UNG       0.1446  0.1910           Commodities
+UNH       0.1099  0.1108     US Mega/Large Cap
+USO       0.1407  0.4116           Commodities
+V         0.0131  0.0303     US Mega/Large Cap
+VGK      -0.1594 -0.1522  International Equity
+VNQ       0.0596 -0.1579           Real Assets
+VZ        0.2700  0.0876     US Mega/Large Cap
+WMT       0.1239  0.0529     US Mega/Large Cap
+XLB      -0.1008 -0.0742   US Index/Sector ETF
+XLC      -0.1610  0.0049   US Index/Sector ETF
+XLE       0.0418  0.2951   US Index/Sector ETF
+XLF      -0.1228  0.0047   US Index/Sector ETF
+XLI      -0.2152 -0.0336   US Index/Sector ETF
+XLK      -0.3221  0.0301   US Index/Sector ETF
+XLP       0.2369 -0.0500   US Index/Sector ETF
+XLRE      0.0773 -0.1504   US Index/Sector ETF
+XLU       0.1178 -0.0522   US Index/Sector ETF
+XLV       0.0773 -0.0598   US Index/Sector ETF
+XLY      -0.2164 -0.0553   US Index/Sector ETF
+XOM       0.1340  0.3146     US Mega/Large Cap
+^VIX      0.4790  0.2670            Volatility
